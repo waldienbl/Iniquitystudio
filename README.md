@@ -1,6 +1,6 @@
 # Iniquity Studio
 
-The website for Iniquity, at [iniquitystudio.com](https://www.iniquitystudio.com/). It is a plain HTML, CSS and JavaScript site with no build step, hosted on Cloudflare.
+The website for Iniquity, at [iniquitystudio.com](https://www.iniquitystudio.com/). It is a plain HTML, CSS and JavaScript site with no build step, hosted on Cloudflare Workers.
 
 ## Where things are
 
@@ -8,6 +8,7 @@ The website for Iniquity, at [iniquitystudio.com](https://www.iniquitystudio.com
 - `public/assets/style.css`: the look, including the phone layout at the bottom
 - `public/assets/script.js`: the character descriptions, the character picker and the map zoom
 - `public/assets/img`, `public/assets/video`: drawings and teasers
+- `src/index.js`: lets the teasers play on iPhones and in Safari
 - `wrangler.jsonc`: Cloudflare settings
 
 ## Preview on your computer
