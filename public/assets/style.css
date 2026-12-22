@@ -1,0 +1,132 @@
+@font-face{font-family:Cinzel;src:url(fonts/cinzel.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Montserrat;src:url(fonts/montserrat.woff2) format("woff2");font-weight:100 900;font-display:swap}
+
+:root{
+  --violet:#b69aff;
+  --indigo:#7a7df0;
+  --line:rgba(183,157,255,.42);
+  --white:#f3f0ff;
+  --muted:#c9c5d8;
+  --gutter:clamp(16px,4vw,64px);
+}
+*{box-sizing:border-box;min-width:0}
+html{background:#000;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--white);font:400 16px/1.65 Montserrat,sans-serif;overflow-x:clip}
+/* A fixed layer rather than background-attachment:fixed, which iPhones ignore */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:#000 url(img/background.webp) center/cover no-repeat}
+img,video{display:block;max-width:100%;height:auto}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.tagline{font-family:Cinzel,serif;font-weight:400;text-transform:uppercase;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;z-index:2;padding:10px 16px;background:#000}
+
+/* Header */
+.site-header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px 24px;max-width:1240px;min-height:78px;margin:auto;padding:16px 20px}
+.logo img{width:161px}
+nav{display:flex;gap:40px}
+nav a{padding:12px 0;font-size:13px;font-weight:600;text-transform:uppercase;text-decoration:none;transition:color .2s}
+nav a:hover,nav a[aria-current]{color:var(--indigo)}
+.header-social{display:flex;justify-content:flex-end;gap:6px}
+.header-social a{display:grid;place-items:center;width:36px;height:44px;transition:color .2s}
+.header-social a:hover{color:var(--violet)}
+.header-social svg{width:18px;height:18px;fill:currentColor}
+
+/* Teaser and pitch */
+.hero{padding:22px 10px 0;text-align:center}
+.hero h1{font-size:clamp(1.2rem,2.57vw,2.6rem);line-height:1.3;color:#fff}
+.hero video{width:100%;aspect-ratio:16/9;margin:20px 0;background:#000}
+.tagline{font-size:clamp(1.2rem,2.3vw,2.3rem);line-height:1.3;color:#fff}
+.pitch{display:grid;grid-template-columns:42% minmax(0,560px);column-gap:clamp(24px,11.6vw,190px);padding:26px 10px 10px}
+.pitch img{width:100%}
+.pitch h2{margin:clamp(0px,4.4vw,64px) 0 24px;color:var(--indigo);font-size:31px;font-weight:600;line-height:1.2;letter-spacing:2px}
+
+/* Shared section pieces */
+.section{max-width:1800px;margin:auto;padding:clamp(42px,6vw,88px) var(--gutter);scroll-margin-top:0}
+.center{text-align:center}
+.kicker{margin-bottom:10px;color:var(--violet);font-size:.8rem;letter-spacing:.24em;text-transform:uppercase}
+h2{font-size:clamp(2rem,4.1vw,3.7rem);line-height:1.08;letter-spacing:.08em}
+.rule{position:relative;width:min(240px,60%);height:1px;margin:22px 0 28px;background:linear-gradient(90deg,transparent,var(--violet),transparent)}
+.rule.center{margin-inline:auto}
+.rule::after{content:"";position:absolute;left:50%;top:-3.5px;width:8px;height:8px;background:var(--violet);transform:translateX(-50%) rotate(45deg)}
+.card{border:1px solid var(--line);background:rgba(0,0,0,.62)}
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,58px);align-items:center}
+.copy p:not(.kicker){color:var(--muted);font-size:clamp(1rem,1.25vw,1.12rem);line-height:1.85}
+.copy p+p{margin-top:18px}
+
+/* Characters */
+.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,2vw,26px)}
+.tab{padding:0;border:0;background:none;color:inherit;font:inherit;text-align:center;text-transform:uppercase;cursor:pointer}
+.tab img{width:100%;aspect-ratio:1;margin-bottom:10px;border:1px solid var(--line);object-fit:cover;filter:saturate(.86);transition:.2s}
+.tab:hover img{border-color:var(--violet)}
+.tab[aria-selected=true] img{outline:1px solid var(--violet);border-color:var(--violet);box-shadow:0 0 16px #b69aff73;filter:none}
+.role,.name{display:block}
+.role{color:var(--violet);font-size:clamp(.66rem,.9vw,.75rem);letter-spacing:.1em}
+.name{font-size:clamp(.8rem,1.25vw,1rem);font-weight:700;letter-spacing:.08em}
+#character-panel{padding:clamp(12px,2.5vw,28px)}
+.portrait{width:100%;max-height:620px;aspect-ratio:1204/1287;object-fit:cover;object-position:center top;border:1px solid var(--line)}
+#character-panel .copy{padding:clamp(4px,1.5vw,18px)}
+.copy h3{margin:12px 0 22px;font-size:clamp(2rem,4vw,3.3rem);line-height:1;letter-spacing:.06em}
+
+/* World and creator */
+.map{padding:0;border:1px solid var(--line);background:none;cursor:zoom-in}
+.map img{width:100%}
+.roomy{padding:clamp(16px,3vw,34px)}
+.photo{width:100%;max-height:640px;object-fit:cover;border:1px solid var(--line)}
+dialog{max-width:none;max-height:none;width:100%;height:100%;padding:24px;border:0;background:#000e;cursor:zoom-out}
+dialog[open]{display:grid;place-items:center}
+dialog::backdrop{background:none}
+dialog img{max-width:96vw;max-height:92vh;object-fit:contain}
+dialog button{position:absolute;top:14px;right:20px;width:44px;height:44px;border:1px solid #fff;border-radius:50%;background:#111;color:#fff;font-size:1.4rem;cursor:pointer}
+
+/* Follow, support, contact */
+.journey{padding:clamp(24px,4vw,48px)}
+.intro{max-width:760px;margin:auto;color:var(--muted);line-height:1.8;text-align:center}
+.socials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:850px;margin:32px auto 42px}
+.socials a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:128px;padding:16px 8px;border:1px solid var(--line);background:rgba(5,8,20,.58);text-align:center;text-decoration:none;transition:.2s}
+.socials span{margin-bottom:6px;color:var(--violet);font-size:1.8rem;line-height:1.4}
+.socials strong{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase}
+.socials small{margin-top:4px;color:var(--muted);font-size:.8rem;line-height:1.4}
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.actions .card{display:flex;flex-direction:column;padding:clamp(20px,3vw,36px)}
+.actions h3{margin-bottom:16px;color:var(--violet);font-size:clamp(1.1rem,1.7vw,1.45rem);line-height:1.45;letter-spacing:.1em}
+.actions p{margin-bottom:24px;color:var(--muted);line-height:1.8}
+.button{display:flex;align-items:center;justify-content:center;gap:12px;min-height:52px;margin-top:auto;padding:13px 18px;border:1px solid var(--violet);font-size:.8rem;letter-spacing:.1em;text-align:center;text-decoration:none;text-transform:uppercase;transition:.2s}
+.socials a:hover,.button:hover{border-color:var(--violet);background:#b69aff1f;transform:translateY(-2px)}
+
+footer{text-align:center}
+.motto{padding:28px 16px 38px;border-top:1px solid #b79dff33;color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+.copyright{padding:22px 16px;background:#0a0a0a;font-size:14px}
+
+.missing{display:grid;place-content:center;justify-items:center;gap:28px;min-height:100vh;padding:24px;text-align:center}
+.missing h1{font-size:clamp(1.6rem,4vw,3rem)}
+
+/* Tablets: the header goes onto two rows */
+@media(max-width:1000px){
+  .site-header{grid-template-columns:auto 1fr}
+  nav{grid-row:2;grid-column:1/-1;justify-content:space-between;gap:8px}
+}
+/* Phones: same sections, order and styling as desktop, with side-by-side blocks stacked */
+@media(max-width:767px){
+  .site-header{gap:2px 12px;padding:10px 16px 4px}
+  .logo img{width:128px}
+  .header-social{gap:0;margin-right:-8px}
+  .header-social a{width:34px}
+  nav a{font-size:clamp(10.5px,3vw,13px)}
+  .hero{padding:12px 0 0}
+  .hero h1,.tagline{padding:0 16px}
+  .hero video{aspect-ratio:9/16;margin:16px 0 22px}
+  .pitch{grid-template-columns:1fr;padding:26px 16px 10px}
+  .pitch h2{margin:26px 0 14px;font-size:26px}
+  .split{grid-template-columns:1fr}
+  .tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px}
+  .actions{grid-template-columns:1fr}
+  .socials{gap:8px}
+  .button{gap:8px;padding-inline:8px;font-size:.75rem;letter-spacing:.05em}
+  .socials strong{font-size:.68rem;letter-spacing:.04em}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
