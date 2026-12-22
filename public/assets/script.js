@@ -10,7 +10,7 @@ const characters = {
     description: 'Wise, empathetic, calm, stubborn, and spiritually grounded. The overarching protagonist who represents restoration and selflessness. He changes the people around him and ultimately chooses his greater purpose over his former life.',
   },
   kaizen: {
-    role: 'The Heir',
+    role: 'The Magnate',
     name: 'Kaizen',
     description: 'Quiet, rebellious, intelligent, strategic, and morally conflicted. Raised by the world’s most powerful family to embrace selfishness and power, he gradually learns to reject everything his upbringing taught him. His transformation becomes proof that even someone raised in the worst ways can choose a different path.',
   },
@@ -25,7 +25,7 @@ const characters = {
     description: 'Creative, intelligent, independent, resourceful, and difficult to work with. An inventor, fighter, spy, and medical student who solves problems by understanding systems and exploiting weaknesses. Her journey forces her to lower her emotional walls, trust others, and discover the real purpose of her amazing talents.',
   },
   bariel: {
-    role: 'The Conductor',
+    role: 'The Maestro',
     name: 'Bariel',
     description: 'Charismatic, brilliant, manipulative, and ruthlessly ambitious, with an exceptional understanding of human behavior and a natural talent for music. The son of a powerful authoritarian leader, he rises to prominence by exposing his father’s corruption while secretly pursuing absolute control. He seeks to corrupt humanity’s natural talents into Iniquities.',
   },
